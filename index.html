@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2a5298">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Snake Pro">
+    
+    <title>Snake Game Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Install Prompt -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-content">
+            <h3>🎮 Install Snake Game Pro</h3>
+            <p>Add to your home screen for the best experience!</p>
+            <div class="install-buttons">
+                <button id="installBtn" class="install-btn">Install App</button>
+                <button id="dismissBtn" class="dismiss-btn">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <!-- App Header -->
+        <div class="app-header">
+            <h1>🐍 Snake Game Pro</h1>
+            <div class="version">v1.0.0</div>
+        </div>
+
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="score-info">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="high-score">Best: <span id="highScore">0</span></div>
+            </div>
+            <div class="level-info">
+                <div class="level">Level: <span id="level">1</span></div>
+                <div class="speed">Speed: <span id="speed">1</span></div>
+            </div>
+        </div>
+
+        <!-- Difficulty Selection -->
+        <div class="difficulty-panel">
+            <label>🎯 Difficulty:</label>
+            <div class="difficulty-buttons">
+                <button class="diff-btn active" data-difficulty="easy">😊 Easy</button>
+                <button class="diff-btn" data-difficulty="medium">😐 Medium</button>
+                <button class="diff-btn" data-difficulty="hard">😤 Hard</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+        <!-- Game Status -->
+        <div class="game-status">
+            <div id="gameStatusText">Press Start to Begin!</div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls">
+            <div class="control-row">
+                <button class="control-btn" id="upBtn" aria-label="Move Up">↑</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" id="leftBtn" aria-label="Move Left">←</button>
+                <button class="control-btn pause-btn" id="pauseBtn" aria-label="Pause">⏸</button>
+                <button class="control-btn" id="rightBtn" aria-label="Move Right">→</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" id="downBtn" aria-label="Move Down">↓</button>
+            </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button id="startBtn" class="game-btn primary">🚀 Start Game</button>
+            <button id="resetBtn" class="game-btn secondary">🔄 Reset</button>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>📖 How to Play</h3>
+            <p>🎮 Use arrow buttons or swipe to control</p>
+            <p>🍎 Eat fruits to grow and increase score</p>
+            <p>⚡ Speed increases every level!</p>
+            <p>🏆 Try to beat your high score!</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="app-footer">
+            <p>Made with ❤️ for mobile gaming</p>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2>🎯 Game Over!</h2>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Final Score:</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Level Reached:</span>
+                    <span class="stat-value" id="finalLevel">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Difficulty:</span>
+                    <span class="stat-value" id="finalDifficulty">Easy</span>
+                </div>
+                <div class="stat-item" id="newHighScore" style="display: none;">
+                    <span class="stat-label">🏆 New High Score!</span>
+                </div>
+            </div>
+            <button id="playAgainBtn" class="game-btn primary">🎮 Play Again</button>
+            <button id="shareScoreBtn" class="game-btn secondary">📱 Share Score</button>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="snake-loader">🐍</div>
+            <h2>Loading Snake Game Pro...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
